@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements.txt
+!devagent/
+!devagent/**
+!prompts/
+!prompts/**
+**/__pycache__/

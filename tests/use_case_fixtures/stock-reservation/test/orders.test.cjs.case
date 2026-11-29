@@ -1,0 +1,26 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { placeOrder } = require("../src/orders.cjs");
+
+function stock() {
+  return new Map([["notebook", { available: 4 }]]);
+}
+
+test("an order can reserve all four notebooks", () => {
+  const catalogue = stock();
+  assert.deepEqual(placeOrder(catalogue, "notebook", 4), { reserved: true, remaining: 0 });
+  assert.equal(catalogue.get("notebook").available, 0);
+});
+
+test("an oversell leaves stock unchanged", () => {
+  const catalogue = stock();
+  assert.deepEqual(placeOrder(catalogue, "notebook", 5), { reserved: false, reason: "insufficient_stock" });
+  assert.equal(catalogue.get("notebook").available, 4);
+});
+
+test("an invalid quantity is rejected", () => {
+  const catalogue = stock();
+  assert.deepEqual(placeOrder(catalogue, "notebook", 0), { reserved: false, reason: "invalid_quantity" });
+});

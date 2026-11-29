@@ -1,0 +1,181 @@
+{
+  "qr_browser": {
+    "status": "FAIL",
+    "error": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" get_by_text(re.compile(r\"\\d+ fragmentos indexados\")) with timeout 40000ms\n  - waiting for get_by_text(re.compile(r\"\\d+ fragmentos indexados\"))\n\nAria snapshot:\n- link \"Ir al contenido\":\n  - /url: \"#main\"\n- complementary:\n  - link \"DevAgent, inicio\":\n    - /url: \"#inicio\"\n    - text: DevAgent\n  - text: local\n  - navigation \"Espacio de trabajo\":\n    - link \"Resumen\":\n      - /url: \"#inicio\"\n    - link \"Explorador\":\n      - /url: \"#explorar\"\n    - link \"Revisiones\":\n      - /url: \"#revisar\"\n    - link \"Configuración\":\n      - /url: \"#ajustes\"\n  - region \"Índice Git\":\n    - heading \"Índice Git\" [level=2]\n    - button \"Añadir un repositorio al índice\"\n    - button \"qr-attendance 0a2b2798\" [pressed]:\n      - strong: qr-attendance\n      - code: 0a2b2798\n  - text: Sesión local\n  - button \"Cerrar sesión\"\n- banner:\n  - paragraph:\n    - strong: qr-attendance\n    - code: 0a2b2798\n  - text: Ollama conectado\n  - button \"Importar\"\n- main:\n  - alert: Ollama no respondió. Verificá el servicio local y el modelo configurado.\n  - heading \"Explorador\" [level=1]\n  - paragraph: Buscá símbolo"
+  },
+  "uc02_qr_diagnosis": {
+    "status": "PASS",
+    "matches_expected_source": true,
+    "matches_expected_concept": true,
+    "run_id": "4f1b033f-71b8-4b9c-a3e5-39d72497696f",
+    "state": "completed",
+    "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+    "answer": "La causa es que `AttendanceRepository.has_attended` (attendance/repository.py, líneas 14–19) consulta solo por `participant_id` sin filtrar por `session_id`, lo que devuelve `True` si el participante ya asistió a cualquier sesión; la consulta que decide el duplicado es `SELECT 1 FROM attendance WHERE participant_id = ?` (attendance/repository.py, líneas 16–17). El cambio mínimo es añadir `AND session_id = ?` y pasar `session_id` en la llamada (attendance/service.py, línea 14) y en la consulta (attendance/repository.py, líneas 15–18), manteniendo las demás sentencias intactas.",
+    "error": null,
+    "model": "qwen3.5:9b",
+    "findings": [
+      {
+        "path": "attendance/repository.py",
+        "start_line": 16,
+        "end_line": 17,
+        "claim": "La consulta que decide el duplicado es `SELECT 1 FROM attendance WHERE participant_id = ?` (líneas 16–17), que no filtra por `session_id`.",
+        "classification": "hypothesis"
+      },
+      {
+        "path": "attendance/service.py",
+        "start_line": 14,
+        "end_line": 15,
+        "claim": "`CheckInService.scan` llama a `self.repository.has_attended(session_id, participant_id)` (líneas 14–15), pero el método ignora `session_id`.",
+        "classification": "hypothesis"
+      }
+    ],
+    "model_deltas": 8,
+    "draft_available": false,
+    "draft": null
+  },
+  "uc03_qr_regression": {
+    "status": "PASS",
+    "baseline": {
+      "patch_id": "d41f5538-1999-45b2-bded-37cb7ef9fbd0",
+      "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+      "status": "failed",
+      "exit_code": 1,
+      "profile": "python-unittest",
+      "ms": 422
+    },
+    "known_correction": {
+      "patch_id": "1e74f5bf-1eb9-434e-aa7f-6471b73d7d40",
+      "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+      "status": "completed",
+      "exit_code": 0,
+      "profile": "python-unittest",
+      "ms": 422
+    },
+    "model_draft": null,
+    "report_includes_both_results": true,
+    "source_unchanged": true
+  },
+  "uc04_stock_diagnosis": {
+    "status": "PASS",
+    "matches_expected_source": true,
+    "matches_expected_concept": true,
+    "run_id": "3483dd5d-a986-4cf7-8445-113887b5fbc5",
+    "state": "completed",
+    "sha": "85133487ef07c8ff806102562e684451a94f71af",
+    "answer": "En src/inventory.cjs la comparación responsable es en la línea 7 (`if (item.available <= quantity)`), que rechaza cuando la cantidad solicitada es igual al stock disponible; para permitir reservar exactamente el stock pero seguir rechazando pedidos mayores, cambia esa condición a `<` en la línea 7.",
+    "error": null,
+    "model": "qwen3.5:9b",
+    "findings": [
+      {
+        "path": "src/inventory.cjs",
+        "start_line": 7,
+        "end_line": 8,
+        "claim": "La comparación `item.available <= quantity` en las líneas 7-8 rechaza tanto pedidos que exceden el stock como aquellos que solicitan exactamente el stock disponible.",
+        "classification": "hypothesis"
+      }
+    ],
+    "model_deltas": 4,
+    "draft_available": true,
+    "draft": {
+      "path": "src/inventory.cjs",
+      "start_line": 7,
+      "end_line": 8,
+      "replacement": "  if (item.available < quantity) {\n    return { reserved: false, reason: \"insufficient_stock\" };"
+    }
+  },
+  "uc05_stock_regression": {
+    "status": "PASS",
+    "baseline": {
+      "patch_id": "20b8f63f-17b8-458b-a058-975d8d0e5bcf",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af",
+      "status": "failed",
+      "exit_code": 1,
+      "profile": "node-test",
+      "ms": 422
+    },
+    "known_correction": {
+      "patch_id": "1de1b3e5-a99f-44a2-b3f1-dd95193a1651",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af",
+      "status": "completed",
+      "exit_code": 0,
+      "profile": "node-test",
+      "ms": 328
+    },
+    "model_draft": {
+      "patch_id": "1de1b3e5-a99f-44a2-b3f1-dd95193a1651",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af",
+      "status": "completed",
+      "exit_code": 0,
+      "profile": "node-test",
+      "ms": 328,
+      "reused_identical_diff": true
+    },
+    "report_includes_both_results": true,
+    "source_unchanged": true
+  },
+  "uc06_safeguards": {
+    "status": "PASS",
+    "untrusted_sandbox": {
+      "patch_id": "4d6248a6-f64a-415e-af59-f9ebb32222f0",
+      "status": "test_profile_unavailable",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af"
+    },
+    "anonymous_http": 401,
+    "outside_root_http": 422,
+    "excluded_file_http": 404,
+    "read_only_snapshot": true
+  },
+  "uc01_public_onboarding": {
+    "status": "PASS",
+    "files": 21,
+    "modules": [
+      ".",
+      ".devcontainer",
+      "docs",
+      "src",
+      "tests"
+    ],
+    "mentions_expected_components": true,
+    "matches_expected_source": {
+      "fallback_branch": true,
+      "conversion_return": true
+    },
+    "run_id": "b0d29fbd-3d3c-4ab8-bfcf-f8e89153f338",
+    "state": "completed",
+    "sha": "297fc8e356e6836a62087949245d09a28e9f1b13",
+    "answer": "En `src/markupsafe/__init__.py` se decide entre la extensión C (`_speedups`) y el fallback Python (`_native`) mediante un bloque `try/except` en las líneas 7–10. Si la importación de `_escape_inner` desde `_speedups` falla (por ejemplo, si no se compila la extensión), se importa desde `_native`. La función que realiza la conversión de texto a Markup es `escape`, definida en las líneas 24–45. Dentro de `escape`, para objetos del tipo `str` (líneas 39–40) y para otros tipos convertidos a `str` (línea 45), se llama a `_escape_inner`. El resultado se envuelve con `Markup` en las líneas 40 y 45. No hay otra lógica de selección implícita; la decisión es explícita en el bloque de importación.",
+    "error": null,
+    "model": "qwen3.5:9b",
+    "findings": [
+      {
+        "path": "src/markupsafe/__init__.py",
+        "start_line": 7,
+        "end_line": 10,
+        "claim": "El archivo decide entre `_speedups` y `_native` usando un bloque `try/except` que importa `_escape_inner` desde uno u otro módulo.",
+        "classification": "hypothesis"
+      },
+      {
+        "path": "src/markupsafe/__init__.py",
+        "start_line": 24,
+        "end_line": 45,
+        "claim": "La función `escape` convierte texto a Markup llamando a `_escape_inner`, que es la implementación seleccionada en las líneas 7–10.",
+        "classification": "hypothesis"
+      }
+    ],
+    "model_deltas": 11,
+    "draft_available": false,
+    "draft": null
+  },
+  "model_drafts": {
+    "status": "FAIL",
+    "outcomes": {
+      "python": "missing",
+      "node": "completed"
+    }
+  },
+  "restart": {
+    "status": "PASS",
+    "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+    "report_after_restart": true
+  }
+}

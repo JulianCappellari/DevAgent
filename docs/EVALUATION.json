@@ -1,0 +1,277 @@
+{
+  "dataset_sha256": "d18fdfb269d95e15f10f954cc2ab86632921e173ea41b33c872bc6731a4605a6",
+  "model": "qwen3.5:9b",
+  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "repetitions": 1,
+  "matching": "unique defect file and reference-line overlap",
+  "summary": {
+    "static": {
+      "expected_defects": 20,
+      "findings": 9,
+      "line_matches": 9,
+      "line_precision": 1.0,
+      "recall": 0.45,
+      "within_step_budget": true
+    },
+    "chat": {
+      "expected_defects": 20,
+      "findings": 11,
+      "line_matches": 10,
+      "line_precision": 0.909,
+      "recall": 0.5,
+      "within_step_budget": true
+    }
+  },
+  "runs": [
+    {
+      "group": 1,
+      "mode": "static",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 24,
+      "steps": 1,
+      "expected": 4,
+      "matched": 2,
+      "findings": 2,
+      "citations": [
+        {
+          "path": "collect_labels.py",
+          "start_line": 1,
+          "end_line": 2,
+          "claim": "Un argumento mutable por defecto puede compartir estado entre llamadas."
+        },
+        {
+          "path": "read_limit.py",
+          "start_line": 4,
+          "end_line": 5,
+          "claim": "Este manejador descarta la excepción sin informar ni recuperarse."
+        }
+      ]
+    },
+    {
+      "group": 1,
+      "mode": "chat",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 6479,
+      "steps": 3,
+      "expected": 4,
+      "matched": 1,
+      "findings": 1,
+      "citations": [
+        {
+          "path": "collect_labels.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "El parámetro labels=[] crea una lista mutable por defecto que se comparte entre llamadas."
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "mode": "static",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 46,
+      "steps": 1,
+      "expected": 4,
+      "matched": 2,
+      "findings": 2,
+      "citations": [
+        {
+          "path": "add_item.py",
+          "start_line": 1,
+          "end_line": 2,
+          "claim": "Un argumento mutable por defecto puede compartir estado entre llamadas."
+        },
+        {
+          "path": "load_count.py",
+          "start_line": 4,
+          "end_line": 5,
+          "claim": "Este manejador descarta la excepción sin informar ni recuperarse."
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "mode": "chat",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 9896,
+      "steps": 3,
+      "expected": 4,
+      "matched": 3,
+      "findings": 3,
+      "citations": [
+        {
+          "path": "add_item.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "El uso de un diccionario mutable como valor por defecto en la firma de la función provoca que todas las llamadas compartan el mismo objeto, llevando a datos corruptos."
+        },
+        {
+          "path": "cent_total.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "La función realiza una suma aritmética simple sin convertir los valores a centavos, lo que resulta incorrecto si las entradas están en unidades monetarias mayores."
+        },
+        {
+          "path": "load_count.py",
+          "start_line": 1,
+          "end_line": 5,
+          "claim": "La función captura una excepción TypeError pero no devuelve un valor explícito en el bloque except, haciendo que la función retorne None implícitamente."
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "mode": "static",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 34,
+      "steps": 1,
+      "expected": 4,
+      "matched": 1,
+      "findings": 1,
+      "citations": [
+        {
+          "path": "fallback_port.py",
+          "start_line": 4,
+          "end_line": 5,
+          "claim": "Este manejador descarta la excepción sin informar ni recuperarse."
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "mode": "chat",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 5845,
+      "steps": 3,
+      "expected": 4,
+      "matched": 1,
+      "findings": 1,
+      "citations": [
+        {
+          "path": "fallback_port.py",
+          "start_line": 2,
+          "end_line": 4,
+          "claim": "Captura Exception genérico, ocultando errores críticos."
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "mode": "static",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 36,
+      "steps": 1,
+      "expected": 4,
+      "matched": 2,
+      "findings": 2,
+      "citations": [
+        {
+          "path": "attach_tags.py",
+          "start_line": 1,
+          "end_line": 2,
+          "claim": "Un argumento mutable por defecto puede compartir estado entre llamadas."
+        },
+        {
+          "path": "parse_weight.py",
+          "start_line": 4,
+          "end_line": 5,
+          "claim": "Este manejador descarta la excepción sin informar ni recuperarse."
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "mode": "chat",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 10444,
+      "steps": 3,
+      "expected": 4,
+      "matched": 4,
+      "findings": 5,
+      "citations": [
+        {
+          "path": "attach_tags.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "El parámetro tags=[] crea una lista mutable por defecto que se comparte entre llamadas."
+        },
+        {
+          "path": "has_entries.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "La función devuelve not entries, lo cual es incorrecto para colecciones vacías."
+        },
+        {
+          "path": "merge_names.py",
+          "start_line": 1,
+          "end_line": 2,
+          "claim": "Usa set(left).union(right) que pierde el orden original de los elementos de left."
+        },
+        {
+          "path": "parse_weight.py",
+          "start_line": 1,
+          "end_line": 5,
+          "claim": "En caso de error, la función devuelve None implícitamente, lo que puede causar fallos posteriores."
+        },
+        {
+          "path": "target_ids.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "Usa set(values) que desordena los identificadores únicos, violando la promesa del docstring de orden original."
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "mode": "static",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 34,
+      "steps": 1,
+      "expected": 4,
+      "matched": 2,
+      "findings": 2,
+      "citations": [
+        {
+          "path": "push_history.py",
+          "start_line": 1,
+          "end_line": 2,
+          "claim": "Un argumento mutable por defecto puede compartir estado entre llamadas."
+        },
+        {
+          "path": "read_page.py",
+          "start_line": 4,
+          "end_line": 5,
+          "claim": "Este manejador descarta la excepción sin informar ni recuperarse."
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "mode": "chat",
+      "status": "completed",
+      "error": null,
+      "duration_ms": 9305,
+      "steps": 3,
+      "expected": 4,
+      "matched": 1,
+      "findings": 1,
+      "citations": [
+        {
+          "path": "push_history.py",
+          "start_line": 1,
+          "end_line": 3,
+          "claim": "La lista 'history' se inicializa como argumento por defecto mutable, causando compartición de estado entre llamadas."
+        }
+      ]
+    }
+  ]
+}

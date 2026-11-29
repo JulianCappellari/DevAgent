@@ -1,0 +1,147 @@
+{
+  "qr_browser": {
+    "status": "PASS",
+    "searched": [
+      "README.md",
+      "tests/test_checkin.py",
+      "attendance/service.py",
+      "attendance/repository.py",
+      "attendance/__init__.py"
+    ],
+    "browser": "158.0.4370.45",
+    "opened_citation": true,
+    "downloaded_report": true
+  },
+  "uc02_qr_diagnosis": {
+    "status": "PASS",
+    "matches_expected_source": true,
+    "matches_expected_concept": true,
+    "run_id": "101455e4-12c1-4c96-bc53-b2f114374436",
+    "state": "completed",
+    "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+    "answer": "El problema radica en la consulta de `has_attended` dentro de `attendance/repository.py`. La línea 16-17 selecciona registros sin filtrar por `session_id`, lo que permite detectar asistencia en cualquier sesión abierta, no solo la actual. Esto causa falsos positivos al marcar como duplicada una asistencia válida de otra sesión.\n\nConsulta problemática (decide el duplicado):\n```python\n\"SELECT 1 FROM attendance WHERE participant_id = ?\"\n```\n\nCambio mínimo:\n```python\n\"SELECT 1 FROM attendance WHERE session_id = ? AND participant_id = ?\"\n```\n",
+    "error": null,
+    "model": "qwen3.5:9b",
+    "findings": [
+      {
+        "path": "attendance/repository.py",
+        "start_line": 16,
+        "end_line": 17,
+        "claim": "La consulta omite el filtro por session_id al verificar asistencia previa.",
+        "classification": "hypothesis"
+      }
+    ],
+    "model_deltas": 7,
+    "draft_available": false,
+    "draft": null
+  },
+  "uc03_qr_regression": {
+    "status": "PASS",
+    "baseline": {
+      "patch_id": "e30e2b99-855e-489e-84f3-ad2c70337b8c",
+      "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+      "status": "failed",
+      "exit_code": 1,
+      "profile": "python-unittest",
+      "ms": 593
+    },
+    "known_correction": {
+      "patch_id": "27b4de38-d995-4c67-b803-91064a489a60",
+      "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+      "status": "completed",
+      "exit_code": 0,
+      "profile": "python-unittest",
+      "ms": 500
+    },
+    "model_draft": null,
+    "report_includes_both_results": true,
+    "source_unchanged": true
+  },
+  "uc04_stock_diagnosis": {
+    "status": "FAIL",
+    "matches_expected_source": false,
+    "matches_expected_concept": false,
+    "run_id": "acc316c8-9900-46e9-beca-cc8a526d98f8",
+    "state": "failed",
+    "sha": "85133487ef07c8ff806102562e684451a94f71af",
+    "answer": null,
+    "error": "Se interrumpió la respuesta en vivo de Ollama.",
+    "model": "qwen3.5:9b",
+    "findings": [],
+    "model_deltas": 0,
+    "draft_available": false,
+    "draft": null
+  },
+  "uc05_stock_regression": {
+    "status": "PASS",
+    "baseline": {
+      "patch_id": "bf2b49d5-0dd9-4668-9e40-65f2cf026599",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af",
+      "status": "failed",
+      "exit_code": 1,
+      "profile": "node-test",
+      "ms": 515
+    },
+    "known_correction": {
+      "patch_id": "068c1361-792e-4e01-a69c-662fc6789a99",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af",
+      "status": "completed",
+      "exit_code": 0,
+      "profile": "node-test",
+      "ms": 344
+    },
+    "model_draft": null,
+    "report_includes_both_results": true,
+    "source_unchanged": true
+  },
+  "uc06_safeguards": {
+    "status": "PASS",
+    "untrusted_sandbox": {
+      "patch_id": "1e6e2ff9-6027-421b-a3e3-a2119e201509",
+      "status": "test_profile_unavailable",
+      "sha": "85133487ef07c8ff806102562e684451a94f71af"
+    },
+    "anonymous_http": 401,
+    "outside_root_http": 422,
+    "excluded_file_http": 404,
+    "read_only_snapshot": true
+  },
+  "uc01_public_onboarding": {
+    "status": "FAIL",
+    "files": 21,
+    "modules": [
+      ".",
+      ".devcontainer",
+      "docs",
+      "src",
+      "tests"
+    ],
+    "mentions_expected_components": false,
+    "matches_expected_source": {
+      "fallback_branch": false,
+      "conversion_return": false
+    },
+    "run_id": "0fc0c51d-bbfa-41a8-ad32-ae9fd818f5c9",
+    "state": "failed",
+    "sha": "297fc8e356e6836a62087949245d09a28e9f1b13",
+    "answer": null,
+    "error": "Se interrumpió la respuesta en vivo de Ollama.",
+    "model": "qwen3.5:9b",
+    "findings": [],
+    "model_deltas": 0,
+    "draft_available": false,
+    "draft": null
+  },
+  "model_drafts": {
+    "status": "FAIL",
+    "outcomes": {
+      "python": "missing",
+      "node": "missing"
+    }
+  },
+  "restart": {
+    "status": "PASS",
+    "sha": "0a2b2798ec1adb7924b0aa9c0c71255d8c0f46d4",
+    "report_after_restart": true
+  }
+}

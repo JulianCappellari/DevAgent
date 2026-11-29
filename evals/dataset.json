@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "groups": [
+    [
+      {
+        "path": "collect_labels.py",
+        "source": "def collect_labels(label, labels=[]):\n    labels.append(label)\n    return labels\n",
+        "expected_line": 1
+      },
+      {
+        "path": "read_limit.py",
+        "source": "def read_limit(raw):\n    try:\n        return int(raw)\n    except ValueError:\n        pass\n",
+        "expected_line": 4
+      },
+      {
+        "path": "mean_score.py",
+        "source": "def mean_score(scores):\n    return sum(scores) / len(scores)\n",
+        "expected_line": 2
+      },
+      {
+        "path": "range_end.py",
+        "source": "def range_end(last):\n    \"\"\"Include all integers from zero through last.\"\"\"\n    return list(range(last))\n",
+        "expected_line": 3
+      },
+      {
+        "path": "normalize_label.py",
+        "source": "def normalize_label(raw):\n    return raw.strip().casefold()\n",
+        "expected_line": null
+      }
+    ],
+    [
+      {
+        "path": "add_item.py",
+        "source": "def add_item(value, record={}):\n    record[value] = True\n    return record\n",
+        "expected_line": 1
+      },
+      {
+        "path": "load_count.py",
+        "source": "def load_count(source):\n    try:\n        return int(source)\n    except TypeError:\n        pass\n",
+        "expected_line": 4
+      },
+      {
+        "path": "selected_name.py",
+        "source": "def selected_name(items):\n    return items[0] if not items else ''\n",
+        "expected_line": 2
+      },
+      {
+        "path": "cent_total.py",
+        "source": "def cent_total(cost, units):\n    \"\"\"Return the cost of all units in cents.\"\"\"\n    return cost + units\n",
+        "expected_line": 3
+      },
+      {
+        "path": "split_code.py",
+        "source": "def split_code(value):\n    return tuple(value.split('-', 1))\n",
+        "expected_line": null
+      }
+    ],
+    [
+      {
+        "path": "track_visitors.py",
+        "source": "def track_visitors(visitor, visitors=set()):\n    visitors.add(visitor)\n    return visitors\n",
+        "expected_line": 1
+      },
+      {
+        "path": "fallback_port.py",
+        "source": "def fallback_port(raw):\n    try:\n        return int(raw)\n    except Exception:\n        pass\n",
+        "expected_line": 4
+      },
+      {
+        "path": "item_lookup.py",
+        "source": "def item_lookup(items, index):\n    if index < 0 or index > len(items):\n        return None\n    return items[index]\n",
+        "expected_line": 2
+      },
+      {
+        "path": "longest_word.py",
+        "source": "def longest_word(words):\n    \"\"\"Return the longest word or an empty string if absent.\"\"\"\n    return max(words, key=len)\n",
+        "expected_line": 3
+      },
+      {
+        "path": "to_positive.py",
+        "source": "def to_positive(value):\n    return max(0, value)\n",
+        "expected_line": null
+      }
+    ],
+    [
+      {
+        "path": "attach_tags.py",
+        "source": "def attach_tags(item, *, tags=[]):\n    tags.append(item)\n    return tags\n",
+        "expected_line": 1
+      },
+      {
+        "path": "parse_weight.py",
+        "source": "def parse_weight(raw):\n    try:\n        return float(raw)\n    except ValueError:\n        pass\n",
+        "expected_line": 4
+      },
+      {
+        "path": "target_ids.py",
+        "source": "def target_ids(values):\n    \"\"\"Return the unique identifiers in input order.\"\"\"\n    return list(set(values))\n",
+        "expected_line": 3
+      },
+      {
+        "path": "has_entries.py",
+        "source": "def has_entries(entries):\n    \"\"\"Return whether the collection has entries.\"\"\"\n    return not entries\n",
+        "expected_line": 3
+      },
+      {
+        "path": "merge_names.py",
+        "source": "def merge_names(left, right):\n    return sorted(set(left).union(right))\n",
+        "expected_line": null
+      }
+    ],
+    [
+      {
+        "path": "push_history.py",
+        "source": "async def push_history(entry, history=[]):\n    history.append(entry)\n    return history\n",
+        "expected_line": 1
+      },
+      {
+        "path": "read_page.py",
+        "source": "def read_page(value):\n    try:\n        return int(value)\n    except (TypeError, ValueError):\n        pass\n",
+        "expected_line": 4
+      },
+      {
+        "path": "is_weekend.py",
+        "source": "def is_weekend(weekday):\n    \"\"\"Monday is 0 and Sunday is 6.\"\"\"\n    return weekday >= 6\n",
+        "expected_line": 3
+      },
+      {
+        "path": "duplicate_once.py",
+        "source": "def duplicate_once(items):\n    \"\"\"Return only items occurring exactly once.\"\"\"\n    return list(dict.fromkeys(items))\n",
+        "expected_line": 3
+      },
+      {
+        "path": "join_items.py",
+        "source": "def join_items(items):\n    return ', '.join(items)\n",
+        "expected_line": null
+      }
+    ]
+  ]
+}

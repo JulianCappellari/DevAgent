@@ -1,0 +1,21 @@
+{
+  "lcp": 272,
+  "cls": 0,
+  "assets": [
+    {
+      "name": "/assets/styles.css",
+      "bytes": 25458
+    },
+    {
+      "name": "/assets/app.js",
+      "bytes": 35150
+    }
+  ],
+  "http_repositories_p95_ms": 23.808,
+  "http_samples": 30,
+  "browser": "158.0.4370.33",
+  "viewport": [
+    1440,
+    900
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "suite_version": "2.3.2",
+  "project_type": "fullstack",
+  "experience_mode": "product",
+  "capabilities": {
+    "has_ui": true,
+    "has_api_or_storage": true,
+    "creative_showcase": false,
+    "uses_gsap_plugins": false,
+    "uses_webgl": false,
+    "has_generated_assets": true,
+    "has_narrative_motion": false,
+    "selects_component_base": false
+  },
+  "skills_read": [
+    {
+      "name": "project-architect",
+      "references": [
+        "routing.md",
+        "workflow-and-gates.md",
+        "security-and-autonomy.md",
+        "fidelity-contract.md",
+        "execution-evidence.md"
+      ]
+    },
+    {
+      "name": "product-engineering",
+      "references": [
+        "product-and-mvp.md",
+        "architecture-and-stack.md"
+      ]
+    },
+    {
+      "name": "premium-ux-ui",
+      "references": [
+        "design-principles.md",
+        "creative-quality-bar.md",
+        "tool-catalog.md"
+      ]
+    },
+    {
+      "name": "quality-security",
+      "references": [
+        "verification-gates.md",
+        "security-review.md",
+        "visual-acceptance.md",
+        "performance-gates.md"
+      ]
+    },
+    {
+      "name": "visual-production",
+      "references": [
+        "asset-pipelines.md",
+        "asset-checklist.md",
+        "availability-and-asset-policy.md"
+      ]
+    },
+    {
+      "name": "emil-design-eng",
+      "references": []
+    },
+    {
+      "name": "project-memory-bridge",
+      "references": [
+        "schema.md",
+        "operations.md",
+        "security.md"
+      ]
+    },
+    {
+      "name": "smart-context-efficiency",
+      "references": []
+    },
+    {
+      "name": "playwright-best-practices",
+      "references": [
+        "test-suite-structure.md",
+        "locators.md",
+        "assertions-waiting.md"
+      ]
+    }
+  ],
+  "artifacts": {
+    "product": "docs/PRODUCT.md",
+    "design": "docs/DESIGN.md",
+    "demo": "docs/DevAgent-demo.mp4",
+    "verification": "docs/VERIFICATION.md",
+    "evaluation": "docs/EVALUATION_V2.json",
+    "real_ollama": "docs/LIVE_COMPLETION.json",
+    "sandbox": "docs/SANDBOX_COMPLETION.json"
+  },
+  "decisions": {
+    "visual_pipeline": "E",
+    "visual_production": "The workstation uses CSS and inline UI icons. Playwright captures and a captioned FFmpeg walkthrough serve documentation and never load in the runtime interface.",
+    "art_direction": "A compact engineering workbench with a live Git rail and a restrained lime selection mark."
+  },
+  "visual_review": {
+    "captures": [
+      "docs/visual-review/workspace-390.png",
+      "docs/visual-review/workspace-768.png",
+      "docs/visual-review/workspace-1024.png",
+      "docs/visual-review/workspace-1440.png",
+      "docs/visual-review/workspace-active-1440.png",
+      "docs/visual-review/explorer-390.png",
+      "docs/visual-review/review-1440.png"
+    ],
+    "rounds": 3,
+    "blockers_open": 0
+  },
+  "scope_exclusions": [
+    "The runtime serves one operator on loopback.",
+    "Sandbox profiles are restricted to operator-authorized sources with compatible prebuilt Python or Node images.",
+    "No commercial inference or public deployment."
+  ],
+  "checks": [
+    {
+      "name": "security-review",
+      "status": "PASS",
+      "evidence": "Auth, CSRF, ownership, Git HTTPS with an exact private token, replacement/diff binding and rejection without test authorization are verified. pip-audit reported no known advisories for pinned runtime dependencies."
+    },
+    {
+      "name": "api-tests",
+      "status": "PASS",
+      "evidence": "12 tests passed with unittest tests.test_workbench tests.test_completion. Coverage includes existing workspace migration, transactional SQLite and persisted source references."
+    },
+    {
+      "name": "visual-inspection",
+      "status": "PASS",
+      "evidence": "Edge 158 inspected at four widths. Real semantic controls, module map and code evidence opened through standard UI."
+    },
+    {
+      "name": "accessibility",
+      "status": "PASS",
+      "evidence": "Keyboard focus, modal dismissal, reduced motion and 390/768/1024/1440px overflow checked in Edge. Impeccable non-advisory scan passed."
+    },
+    {
+      "name": "performance",
+      "status": "PASS",
+      "evidence": "Isolated Edge run: LCP 272 ms, CLS 0 and 23.808 ms p95 across 30 small HTTP requests. A concurrent run had 976.536 ms p95, so sustained load is not established. Live local cold first token 9.188 s for the recorded fixture."
+    },
+    {
+      "name": "browser-docker",
+      "status": "PASS",
+      "evidence": "Edge completed the semantic explorer and the original three fixture regressions with Docker. Direct authorized Python and Node tests additionally returned success, failure and authorization rejection."
+    },
+    {
+      "name": "live-ollama",
+      "status": "PASS",
+      "evidence": "Local Qwen3.5 returned a valid citation and draft and published answer chunks before settlement. Real Ollama produced 1024-dimensional embeddings and semantic lookup results."
+    },
+    {
+      "name": "model-recall",
+      "status": "PASS",
+      "evidence": "File-and-line matching on the frozen dataset returned 18/20, 18/20 and 17/20 in three executions while respecting the step budget. Precision by location was 85.0–85.7%."
+    },
+    {
+      "name": "semantic-precision",
+      "status": "NOT_RUN",
+      "evidence": "No independent semantic precision score. Manual inspection found location matches with inaccurate explanations. See docs/VERIFICATION.md."
+    },
+    {
+      "name": "compose",
+      "status": "PASS",
+      "evidence": "docker compose config and build passed. The image served a nonpublic loopback app, authenticated, imported the fixture and returned its map in a container smoke test."
+    },
+    {
+      "name": "screen-reader-physical-touch",
+      "status": "NOT_RUN",
+      "evidence": "Automation exercised keyboard and browser emulation. No screen reader or physical mobile device was used."
+    },
+    {
+      "name": "sustained-load-and-recovery-objectives",
+      "status": "NOT_RUN",
+      "evidence": "Backup and restore tested on fixtures. Sustained workloads, peak RAM/VRAM, RPO and RTO have not been established."
+    }
+  ],
+  "limitations": [
+    "FastAPI, SQLite and browser-native UI remain the local architecture. SQLite stores vectors and Tree-sitter handles JavaScript and TypeScript.",
+    "No independent semantic model precision score, physical device/reader verification or sustained-load result.",
+    "A user's private remote and source-specific dependencies need their own credential and prebuilt test image."
+  ]
+}

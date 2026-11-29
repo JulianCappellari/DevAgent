@@ -1,0 +1,21 @@
+services:
+  devagent:
+    build: .
+    # The application and the local Ollama daemon both bind only to loopback.
+    network_mode: host
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:size=256m,nosuid,nodev
+    volumes:
+      - workspace:/var/lib/devagent
+    environment:
+      DEVAGENT_PORT: "${DEVAGENT_PORT:-8765}"
+      DEVAGENT_MODEL: "${DEVAGENT_MODEL:-qwen3.5:9b}"
+      DEVAGENT_EMBEDDING_MODEL: "${DEVAGENT_EMBEDDING_MODEL:-qwen3-embedding:0.6b-q8_0}"
+      DEVAGENT_ALLOWED_REMOTES: "${DEVAGENT_ALLOWED_REMOTES:-}"
+
+volumes:
+  workspace:

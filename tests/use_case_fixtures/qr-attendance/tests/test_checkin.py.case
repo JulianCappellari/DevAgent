@@ -1,0 +1,27 @@
+"""Behavior expected at the workshop kiosk."""
+
+import sqlite3
+import unittest
+
+from attendance.repository import AttendanceRepository
+from attendance.service import CheckInService
+
+
+class KioskCheckIn(unittest.TestCase):
+    def setUp(self):
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        self.service = CheckInService(
+            AttendanceRepository(connection), {"nov-27-am", "nov-27-pm"}
+        )
+
+    def test_one_person_may_attend_two_sessions(self):
+        self.assertEqual(self.service.scan("nov-27-am", "participant-a"), "accepted")
+        self.assertEqual(self.service.scan("nov-27-pm", "participant-a"), "accepted")
+
+    def test_rescanning_the_same_session_is_idempotent(self):
+        self.assertEqual(self.service.scan("nov-27-am", "participant-a"), "accepted")
+        self.assertEqual(self.service.scan("nov-27-am", "participant-a"), "duplicate")
+
+    def test_closed_session_rejects_checkin(self):
+        self.assertEqual(self.service.scan("nov-26-am", "participant-a"), "closed")

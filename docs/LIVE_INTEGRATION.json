@@ -1,0 +1,38 @@
+{
+  "model": "qwen3.5:9b",
+  "prompt": "review-v1",
+  "snapshot_sha": "b89d464e610c40932757ac8ba82b335a0b2f1a5f",
+  "status": "completed",
+  "error": null,
+  "findings": [
+    {
+      "path": "attendance.py",
+      "start_line": 4,
+      "end_line": 8,
+      "claim": "La línea 4 define `registry=[]` como valor por defecto, creando un estado compartido entre llamadas a la función.",
+      "classification": "hypothesis"
+    }
+  ],
+  "has_edit": true,
+  "model_wall_ms": 21121,
+  "model_metrics": {
+    "total_duration": 19254916600,
+    "load_duration": 12972436500,
+    "prompt_eval_count": 793,
+    "eval_count": 369,
+    "eval_duration": 5972972000,
+    "draft": {
+      "total_duration": 1774298100,
+      "load_duration": 3623500,
+      "prompt_eval_count": 925,
+      "eval_count": 101,
+      "eval_duration": 1500449000
+    }
+  },
+  "sqlite_repository_list_p95_ms": 3.607,
+  "sqlite_samples": 40,
+  "remote": {
+    "sha": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+    "files": 1
+  }
+}
