@@ -43,3 +43,7 @@ $nodeImage = docker --context desktop-linux image inspect node:24-slim --format 
 ```
 
 El comando escribe un resultado por criterio y devuelve un código distinto de cero si alguna comprobación falla. Los tests sembrados que fallan antes de aplicar la corrección forman parte de la verificación positiva. La consulta de MarkupSafe necesita acceso a su repositorio público para leer el commit indicado.
+
+## Resultados del 30 de noviembre de 2026
+
+Con Ollama y Docker Desktop disponibles, contexto 8192, `qwen3.5:9b` y prompt `review-v3`, pasaron las **nueve** comprobaciones: el flujo en Edge con índice semántico, UC01 MarkupSafe (cita el fallback de las líneas 7–10 y el retorno `Markup`), UC02–UC06, los borradores del modelo en Python y Node, y el reinicio. [Resultados](ACCEPTANCE_2026-11-30.json). Corridas previas del mismo día dieron 7/9 y 8/9: fallaron por Ollama o Docker no disponibles y por un borrador Python truncado, que ahora se descarta.

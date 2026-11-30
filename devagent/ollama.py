@@ -172,7 +172,8 @@ class Ollama:
             system
             + " Your single task now is to propose precise replacement source code for the selected finding. "
             "If the supplied lines establish a safe correction, return a non-null edit. "
-            "Keep existing behavior outside the proposed range and preserve indentation."
+            "Keep existing behavior outside the proposed range and preserve indentation. "
+            "The replacement must rewrite every line of the chosen range, keeping untouched arguments and brackets."
         )
         result, metrics = self.structured(
             EditDraft, instruction, finding, context, timeout

@@ -327,6 +327,28 @@ class ContextSettingTest(unittest.TestCase):
                 Settings.from_env()
 
 
+class SandboxEngineTest(unittest.TestCase):
+    def test_unreachable_docker_is_indeterminate_not_a_failed_suite(self):
+        from unittest import mock
+
+        from devagent import sandbox
+
+        with (
+            mock.patch.object(sandbox, "engine_ready", return_value=False),
+            mock.patch.object(
+                sandbox, "run_container", side_effect=AssertionError("must not run")
+            ),
+        ):
+            status, summary, code, _ = sandbox.run_tests(
+                "sha256:" + "0" * 64, "id", "python-unittest", b""
+            )
+        self.assertEqual((status, code), ("indeterminate", None))
+        self.assertIn("no se ejecutaron", summary)
+        failed = mock.Mock(returncode=1, stdout=b"")
+        with mock.patch.object(sandbox.subprocess, "run", return_value=failed):
+            self.assertFalse(sandbox.engine_ready(["docker"], {}))
+
+
 class DraftGuardTest(unittest.TestCase):
     def test_drafts_that_drop_rejections_or_break_syntax_are_discarded(self):
         files = {"src/inventory.js": {"text": JS_SOURCE}}
@@ -370,6 +392,11 @@ class DraftGuardTest(unittest.TestCase):
             "Python", draft_problem("a.py", "return 1", "return 1", "def f(:\n")
         )
         self.assertIsNone(draft_problem("a.py", "x = 1", "x = 2", "x = 2\n"))
+        original = '        existing = db.execute(\n            "SELECT 1",\n        ).fetchone()'
+        cut = original.replace(").fetchone()", ").fetchone")
+        self.assertIn("truncaba", draft_problem("a.txt", original, cut, cut))
+        kept = original.replace('"SELECT 1"', '"SELECT 2"')
+        self.assertIsNone(draft_problem("a.txt", original, kept, kept))
 
 
 if __name__ == "__main__":

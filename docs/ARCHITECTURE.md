@@ -28,7 +28,9 @@ The operator owns all imported objects. The server requires the local code and a
 2. `read_file` of symbol-bounded windows around the hits, merged per file within a 12,000-character budget.
 3. Model turn. While at least three steps and 40 seconds remain (maximum three rounds), the model may return a `tool_request`. The backend validates it, runs the tool, appends the bounded result to `source_data` and calls the model again. A rejected request (for example `../` or a file outside the snapshot) is recorded as `rejected` and returned to the model as data. The last turn is told that tools are closed.
 4. Invalid structured output is retried at most twice. Each retry is a step.
-5. Citations outside the delivered excerpts are discarded. Model drafts are discarded when they break Python or JavaScript/TypeScript syntax or remove a `return`, `throw` or `raise` from the replaced lines.
+5. Citations outside the delivered excerpts are discarded. Model drafts are discarded when they break Python or JavaScript/TypeScript syntax, remove a `return`, `throw` or `raise` from the replaced lines, or truncate a kept line (for example `.fetchone()` to `.fetchone`). The reason is shown in the timeline.
+
+If the Docker engine does not answer, a test run is recorded as `indeterminate` ("las pruebas no se ejecutaron"), never as a failing suite.
 
 The loop never exceeds `max_steps` (1–8). `GET /v1/agent-runs/{id}/tool-calls` and the report list each step with its arguments. The model never receives shell, SQL or write tools.
 

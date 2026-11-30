@@ -22,7 +22,7 @@ from .tools import (
     symbol_window,
 )
 
-PROMPT_VERSION = "review-v2"
+PROMPT_VERSION = "review-v3"
 PROMPT = Path(__file__).resolve().parents[1] / "prompts" / (PROMPT_VERSION + ".txt")
 DEEP_PROMPT = PROMPT.with_name("review-deep-v1.txt")
 BUDGET_SECONDS = 120
@@ -52,6 +52,28 @@ LOGGER = logging.getLogger("devagent.worker")
 TERMINAL = {"completed", "partial", "failed", "cancelled"}
 
 
+CLOSERS = set("()[]{};,")
+
+
+def truncated_line(original, replacement):
+    """Detect a kept line that lost only its trailing call or closing punctuation."""
+    kept = {line.strip() for line in replacement.splitlines() if line.strip()}
+    for line in original.splitlines():
+        source = line.strip()
+        if not source or source in kept:
+            continue
+        for candidate in kept:
+            rest = source[len(candidate) :]
+            if (
+                len(candidate) >= 4
+                and source.startswith(candidate)
+                and rest
+                and set(rest) <= CLOSERS
+            ):
+                return True
+    return False
+
+
 def draft_problem(path, original, replacement, after):
     """Return a reason when a model draft is unsafe to offer, otherwise None."""
     if path.endswith(".py") and py_tree(after) is None:
@@ -59,6 +81,8 @@ def draft_problem(path, original, replacement, after):
     tree = syntax_tree(path, after)
     if tree is not None and tree.root_node.has_error:
         return "La propuesta no produce JavaScript/TypeScript válido."
+    if truncated_line(original, replacement):
+        return "La propuesta truncaba una línea existente (faltaban paréntesis o cierres) y se descartó."
     if len(EXITS.findall(replacement)) < len(EXITS.findall(original)):
         return "La propuesta eliminaba una salida de control (return/throw/raise) y se descartó."
     return None

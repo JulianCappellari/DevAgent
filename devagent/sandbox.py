@@ -95,7 +95,30 @@ def run_tests(image, identifier, profile, payload):
     )
     with tempfile.TemporaryDirectory(prefix="devagent-docker-") as configuration:
         docker = ["docker", "--config", configuration, "--host", host]
+        if not engine_ready(docker, env):
+            return (
+                "indeterminate",
+                "Docker no está disponible. Iniciá Docker Desktop en modo Linux y reintentá; las pruebas no se ejecutaron.",
+                None,
+                round((time.monotonic() - start) * 1000),
+            )
         return run_container(docker, env, image, name, profile, payload, start)
+
+
+def engine_ready(docker, env):
+    """A CLI connection failure also exits with 1; never report it as a failing suite."""
+    try:
+        probe = subprocess.run(
+            [*docker, "version", "--format", "{{.Server.Version}}"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            env=env,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return probe.returncode == 0 and bool(probe.stdout.strip())
 
 
 def run_container(docker, env, image, name, profile, payload, start):
